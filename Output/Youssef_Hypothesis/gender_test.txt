@@ -1,0 +1,12 @@
+
+	Welch Two Sample t-test
+
+data:  male_grades and female_grades
+t = -1.2133, df = 7376, p-value = 0.225
+alternative hypothesis: true difference in means is not equal to 0
+95 percent confidence interval:
+ -1.6265518  0.3828245
+sample estimates:
+mean of x mean of y 
+ 64.80191  65.42377 
+
