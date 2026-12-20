@@ -20,6 +20,7 @@ cat("\n=== Step 4: Multiple Linear Regression (Mark) ===\n")
 source("R/04_regression_mark.R")
 
 cat("\n=== Step 5: Decision Tree Classification & K-Means (Ahmed) ===\n")
-source("R/05_classification_kmeans_ahmed.R")
+source("R/DecisionTree_ID3.R")
+source("R/KMeans_Clustering.R")
 
 cat("\n=== Full Big Data Analytics Pipeline Completed ===\n")
