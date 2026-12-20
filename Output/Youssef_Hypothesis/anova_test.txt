@@ -1,0 +1,16 @@
+               Df  Sum Sq Mean Sq F value Pr(>F)    
+stress_level    2 1122459  561230    1657 <2e-16 ***
+Residuals    7664 2596240     339                   
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+  Tukey multiple comparisons of means
+    95% family-wise confidence level
+
+Fit: aov(formula = grades ~ stress_level, data = df)
+
+$stress_level
+                 diff       lwr       upr p adj
+Medium-Low  23.284793 22.203723 24.365862     0
+High-Low    31.621951 30.003495 33.240407     0
+High-Medium  8.337158  6.799674  9.874643     0
+
