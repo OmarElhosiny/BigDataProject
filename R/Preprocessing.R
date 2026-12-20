@@ -9,8 +9,9 @@ if (basename(getwd()) == "R") {
 library(dplyr)
 library(readr)
 
-# Ensure Output folder exists
-dir.create("Output", showWarnings = FALSE)
+# Ensure dedicated Output folder exists
+out_dir <- "Output/Omar_preprocessing"
+dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
 
 # ==========================================
 # 2. Import the Original Dataset
@@ -176,11 +177,11 @@ cat("\nData Quality Summary:\n")
 print(quality_summary)
 
 # Save identified suspicious records & summaries
-write_csv(negative_addiction, "Output/negative_addiction_records.csv")
-write_csv(high_grades, "Output/grades_above_100_records.csv")
-write_csv(exceeded_daily_hours, "Output/exceeded_daily_hours_records.csv")
-write_csv(outlier_summary, "Output/outlier_analysis.csv")
-write_csv(quality_summary, "Output/data_quality_summary.csv")
+write_csv(negative_addiction, "Output/Omar_preprocessing/negative_addiction_records.csv")
+write_csv(high_grades, "Output/Omar_preprocessing/grades_above_100_records.csv")
+write_csv(exceeded_daily_hours, "Output/Omar_preprocessing/exceeded_daily_hours_records.csv")
+write_csv(outlier_summary, "Output/Omar_preprocessing/outlier_analysis.csv")
+write_csv(quality_summary, "Output/Omar_preprocessing/data_quality_summary.csv")
 
 cat("\nInitial data quality assessment completed.\n")
 
@@ -263,8 +264,8 @@ validation_summary <- data.frame(
 cat("\nValidation Summary:\n")
 print(validation_summary)
 
-write_csv(reviewed_data, "Output/Gaming_Academic_Performance_reviewed.csv")
-write_csv(validation_summary, "Output/validation_summary.csv")
+write_csv(reviewed_data, "Output/Omar_preprocessing/Gaming_Academic_Performance_reviewed.csv")
+write_csv(validation_summary, "Output/Omar_preprocessing/validation_summary.csv")
 
 cat("\nData validation completed successfully.\n")
 
@@ -275,7 +276,7 @@ cat("\nData validation completed successfully.\n")
 invalid_records <- reviewed_data %>%
   filter(invalid_addiction_score | grade_out_of_range | exceeded_24_hours)
 
-write_csv(invalid_records, "Output/invalid_records.csv")
+write_csv(invalid_records, "Output/Omar_preprocessing/invalid_records.csv")
 
 # Filter valid observations, drop helper flags & student_id, round grades, and encode factors
 cleaned_data <- reviewed_data %>%
@@ -303,7 +304,7 @@ cat("\nCleaned Dataset Summary:\n")
 print(summary(cleaned_data))
 
 # Save final cleaned dataset as CSV (deliverable) and RDS (preserves factor levels for teammates)
-write_csv(cleaned_data, "Output/Gaming_Academic_Performance_cleaned.csv")
-saveRDS(cleaned_data, "Output/Gaming_Academic_Performance_cleaned.rds")
+write_csv(cleaned_data, "Output/Omar_preprocessing/Gaming_Academic_Performance_cleaned.csv")
+saveRDS(cleaned_data, "Output/Omar_preprocessing/Gaming_Academic_Performance_cleaned.rds")
 
-cat("\nPreprocessing completed successfully. Clean files saved in Output/.\n")
+cat("\nPreprocessing completed successfully. Clean files saved in Output/Omar_preprocessing/.\n")

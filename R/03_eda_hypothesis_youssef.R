@@ -17,7 +17,7 @@ out_dir <- "Output/Youssef_Hypothesis"
 dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
 
 # Load cleaned dataset (RDS preserves factor ordering Low -> Medium -> High)
-df <- readRDS("Output/Gaming_Academic_Performance_cleaned.rds")
+df <- readRDS("Output/Omar_preprocessing/Gaming_Academic_Performance_cleaned.rds")
 
 # TODO 1: Correlation matrix & heatmap for numeric variables
 

@@ -20,7 +20,7 @@ out_dir <- "Output/Ahmed_Classification"
 dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
 
 # Load cleaned dataset
-df <- readRDS("Output/Gaming_Academic_Performance_cleaned.rds")
+df <- readRDS("Output/Omar_preprocessing/Gaming_Academic_Performance_cleaned.rds")
 
 # Create categorical grade_level target for Decision Tree classification
 df_class <- df %>%

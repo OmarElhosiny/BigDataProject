@@ -17,7 +17,7 @@ out_dir <- "Output/Mark_Regression"
 dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)
 
 # Load cleaned dataset
-df <- readRDS("Output/Gaming_Academic_Performance_cleaned.rds")
+df <- readRDS("Output/Omar_preprocessing/Gaming_Academic_Performance_cleaned.rds")
 
 # Shared reproducible 80/20 Train-Test split (MUST match Ahmed's seed = 42)
 set.seed(42)

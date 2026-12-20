@@ -11,7 +11,7 @@ To work **simultaneously without merge conflicts**, every team member works on t
 
 | Member | Git Branch | R Script | Output Folder | Documentation File (Deliverable Sections) |
 |---|---|---|---|---|
-| **Omar** | `omar` | `R/Preprocessing.R` | `Output/` | `Docs/01_omar_definition_preprocessing.md` *(a, b, c, e)* |
+| **Omar** | `omar` | `R/Preprocessing.R` | `Output/Omar_preprocessing/` | `Docs/01_omar_definition_preprocessing.md` *(a, b, c, e)* |
 | **Reem** | `reem` | `R/02_eda_univariate_reem.R` | `Output/Reem_EDA/` | `Docs/02_reem_eda_univariate.md` *(d - Part 1)* |
 | **Youssef** | `youssef` | `R/03_eda_hypothesis_youssef.R` | `Output/Youssef_Hypothesis/` | `Docs/03_youssef_eda_hypothesis.md` *(d - Part 2, f)* |
 | **Mark** | `mark` | `R/04_regression_mark.R` | `Output/Mark_Regression/` | `Docs/04_mark_regression.md` *(g, h, i - Regression)* |
@@ -40,12 +40,12 @@ install.packages(c("dplyr", "readr", "ggplot2", "corrplot", "rpart", "rpart.plot
 ```
 
 ### 3. Load the Cleaned Dataset
-Omar's cleaned dataset is already generated in `Output/`:
-- **`Output/Gaming_Academic_Performance_cleaned.rds`** *(Recommended in R — preserves factor types and `Low -> Medium -> High` ordering for `stress_level`)*
-- **`Output/Gaming_Academic_Performance_cleaned.csv`** *(CSV deliverable)*
+Omar's cleaned dataset is already generated in `Output/Omar_preprocessing/`:
+- **`Output/Omar_preprocessing/Gaming_Academic_Performance_cleaned.rds`** *(Recommended in R — preserves factor types and `Low -> Medium -> High` ordering for `stress_level`)*
+- **`Output/Omar_preprocessing/Gaming_Academic_Performance_cleaned.csv`** *(CSV deliverable)*
 
 ```r
-df <- readRDS("Output/Gaming_Academic_Performance_cleaned.rds")
+df <- readRDS("Output/Omar_preprocessing/Gaming_Academic_Performance_cleaned.rds")
 ```
 
 > **Important for Mark & Ahmed:** Both `R/04_regression_mark.R` and `R/05_classification_kmeans_ahmed.R` are pre-configured with `set.seed(42)` and an identical 80/20 train/test split (`6,133` train / `1,534` test rows) so your model results can be directly compared.
