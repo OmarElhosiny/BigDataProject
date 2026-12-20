@@ -1,0 +1,12 @@
+# RStudio & R session files (prevent merge conflicts across teammates)
+.Rproj.user/
+.Rhistory
+.RData
+.Ruserdata
+R/.Rhistory
+*.Rproj.user
+
+# OS metadata
+.DS_Store
+Thumbs.db
+desktop.ini

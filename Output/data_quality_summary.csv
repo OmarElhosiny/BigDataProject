@@ -1,0 +1,12 @@
+Check,Result
+Total records,8000
+Total columns,14
+Missing values,0
+Duplicate rows,0
+Duplicate student IDs,0
+Negative addiction scores (< 0),107
+Grades above 100,134
+Grades below 0,0
+Invalid attendance (< 0 or > 100),0
+Daily hours > 24 (gaming + study + sleep),98
+Unrounded grades (> 2 decimals),1671
