@@ -1,0 +1,12 @@
+
+	Pearson's product-moment correlation
+
+data:  df$gaming_hours and df$grades
+t = -61.245, df = 7665, p-value < 2.2e-16
+alternative hypothesis: true correlation is not equal to 0
+95 percent confidence interval:
+ -0.5880497 -0.5579855
+sample estimates:
+       cor 
+-0.5732104 
+
