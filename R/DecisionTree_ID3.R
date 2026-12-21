@@ -1,5 +1,6 @@
 # ============================================================
 # Binary Grade Classification using ID3-style Decision Tree
+# Dataset: Gaming_Academic_Performance
 #
 # This script implements ID3 from scratch using:
 #   - Entropy
@@ -8,9 +9,9 @@
 #   - Binary threshold splits for numerical predictors
 #
 # IMPORTANT:
-# Uses the team's RDS input, output folder, and exact set.seed(42) 80/20
-# row-index split. The ID3 target remains binary: Fail (<60), Pass (>=60).
-# Keep the input RDS ordering unchanged to match the other team member's split.
+# Uses the shared train_test_split(df) function for the reproducible
+# 80/20 split. The ID3 target remains binary: Fail (<60), Pass (>=60).
+# Apply the split to the full RDS data before selecting model columns.
 # ============================================================
 
 # Automatically switch to project root if working directory is inside R/.
@@ -119,7 +120,7 @@ categorical_information_gain <- function(data, feature, target) {
 # ------------------------------------------------
 
 numeric_information_gain <- function(data, feature, target,
-                                      min_samples_leaf = 10) {
+                                     min_samples_leaf = 10) {
   x <- data[[feature]]
   y <- data[[target]]
 
@@ -410,13 +411,26 @@ print_id3_tree <- function(tree, indent = "") {
 # 10. Shared reproducible train/test split and model evaluation
 # ============================================================
 
-# Must match the team's split exactly: same data order, seed and formula.
-# The index is generated from the full RDS data before selecting model columns.
-set.seed(42)
-n <- nrow(data)
-train_idx <- sample(seq_len(n), size = floor(0.8 * n))
-train_data <- data[train_idx, c(predictor_columns, "grade_level"), drop = FALSE]
-test_data <- data[-train_idx, c(predictor_columns, "grade_level"), drop = FALSE]
+# Use the shared split function
+split_function_candidates <- c("train_test_split.R", file.path("R", "train_test_split.R"))
+split_function_path <- split_function_candidates[file.exists(split_function_candidates)][1]
+
+if (is.na(split_function_path)) {
+  stop(
+    "Cannot find train_test_split.R. Place it in the project root or the R/ directory."
+  )
+}
+
+source(split_function_path)
+
+if (!exists("train_test_split", mode = "function")) {
+  stop("train_test_split.R was sourced, but it does not define train_test_split(df).")
+}
+
+# Split the full data frame before selecting predictors/target
+split_data <- train_test_split(data)
+train_data <- split_data$train[, c(predictor_columns, "grade_level"), drop = FALSE]
+test_data <- split_data$test[, c(predictor_columns, "grade_level"), drop = FALSE]
 
 cat("\nTraining rows:", nrow(train_data), "| Test rows:", nrow(test_data), "\n")
 cat("Training class proportions:\n")
@@ -648,3 +662,4 @@ plot_id3_tree(
 
 # Display the same readable view in the RStudio Plots pane.
 plot_id3_tree(id3_tree, max_plot_depth = 3)
+
